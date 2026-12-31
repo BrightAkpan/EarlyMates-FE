@@ -1,0 +1,71 @@
+/* Sky is the default theme. */
+:root {
+  color-scheme: light;
+
+  --background: #a9d6ff;
+  --shape-main: #8ac3f9;
+  --shape-soft: #cbe7ff;
+  --shape-strong: #5fa8f0;
+  --on-background: #0b2545; /* text directly on the background */
+
+  --text: #0b2545;
+  --text-soft: #48607f;
+  --link: #0b5fbf;
+  --button: #0b5fbf;
+  --input: #f3f9ff;
+  --input-border: #6886a8;
+  --soft: #e3f1ff;
+
+  --bubble-publisher: #0b2545;
+  --bubble-tester: #eaf5ff;
+
+  /* The same in both themes. */
+  --card: #ffffff;
+  --money: #ffb32c;
+  --pink: #ffb8d2;
+  --error: #b3261e;
+}
+
+:root[data-theme='midnight'] {
+  --background: #10235c;
+  --shape-main: #1c3580;
+  --shape-soft: #0a1843;
+  --shape-strong: #5c86e0;
+  --on-background: #ffffff;
+
+  --text: #0e1f4d;
+  --text-soft: #4c5a84;
+  --link: #2747a0;
+  --button: #14296b;
+  --input: #f5f7fd;
+  --input-border: #7482ab;
+  --soft: #e4eafa;
+
+  --bubble-publisher: #2c489b;
+  --bubble-tester: #dce6ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Onest Variable', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--money);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--text);
+}

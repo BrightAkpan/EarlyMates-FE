@@ -1,0 +1,269 @@
+/* Tester and publisher next to each other, with the same facts on the same line. */
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.choice {
+  position: relative;
+  padding: 22px 30px 24px;
+  border-radius: 32px;
+  cursor: pointer;
+}
+
+.tester,
+.publisher {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.about {
+  display: contents;
+}
+
+/* The same colours as the two people in the chat on the login page. */
+.tester {
+  background: var(--card);
+  color: var(--text);
+}
+
+.publisher {
+  background: var(--bubble-publisher);
+  color: #ffffff;
+}
+
+/* The real radio button is invisible, but the keyboard and screen readers use it. */
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  box-shadow: 0 0 0 6px var(--money);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--on-background);
+  outline-offset: 9px;
+}
+
+.check {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.check svg {
+  width: 26px;
+  fill: none;
+  stroke: #0b2545;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+
+.choice input:checked + .check {
+  border-color: var(--money);
+  background: var(--money);
+}
+
+.choice input:checked + .check svg {
+  visibility: visible;
+}
+
+.name {
+  padding-right: 48px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.wish {
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+.money {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+  margin: 14px 0 2px;
+  padding: 10px 20px 14px;
+  border-radius: 24px 24px 24px 6px;
+  background: var(--money);
+  color: #0b2545;
+}
+
+.moneyLabel {
+  width: 100%;
+  font-weight: 600;
+}
+
+.amount {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.example {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  line-height: 1.45;
+}
+
+/* Both: half tester, half publisher. */
+.both {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 80px;
+  align-items: center;
+  background: linear-gradient(90deg, var(--card) 50%, var(--bubble-publisher) 50%);
+  color: var(--text);
+}
+
+.both .name,
+.both .wish,
+.both .fact {
+  grid-column: 1;
+}
+
+.both .fact {
+  margin-top: 6px;
+}
+
+.both .check {
+  color: #ffffff;
+}
+
+.switch {
+  display: flex;
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  justify-self: start;
+  padding: 5px;
+  border-radius: 28px;
+  background: #ffffff;
+  color: #0b2545;
+  font-weight: 600;
+}
+
+.switch span {
+  padding: 9px 20px;
+  border-radius: 22px;
+}
+
+.switch span:first-child {
+  background: var(--money);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 20px;
+  padding: 12px 12px 12px 30px;
+  border-radius: 40px;
+  background: var(--card);
+  box-shadow: 0 6px 24px rgb(11 37 69 / 0.22);
+}
+
+/* After choosing, the button stays in view. Before that, it would hide the last choice. */
+.follows {
+  position: sticky;
+  bottom: 16px;
+}
+
+.bar p {
+  margin: 0;
+}
+
+.barText {
+  font-weight: 600;
+}
+
+.continue {
+  min-width: 270px;
+  padding: 0 28px;
+}
+
+@media (max-width: 859px) {
+  .choices {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .choice {
+    padding: 22px 22px 24px;
+    border-radius: 28px;
+  }
+
+  .check {
+    top: 20px;
+    right: 20px;
+  }
+
+  .name {
+    font-size: 28px;
+  }
+
+  .both {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 92px;
+    background: linear-gradient(0deg, var(--bubble-publisher) 72px, var(--card) 72px);
+  }
+
+  .both .check {
+    color: var(--text);
+  }
+
+  .both .switch {
+    position: absolute;
+    bottom: 11px;
+    left: 22px;
+  }
+
+  .switch span {
+    padding: 7px 16px;
+  }
+
+  .follows {
+    bottom: 10px;
+  }
+
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 34px;
+    text-align: center;
+  }
+}

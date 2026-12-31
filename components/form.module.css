@@ -1,0 +1,233 @@
+/* The look of every form: fields, buttons, links and messages. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 54px;
+  padding: 0 18px;
+  border: 1.5px solid var(--input-border);
+  border-radius: 16px;
+  background: var(--input);
+  color: var(--text);
+}
+
+.field input::placeholder {
+  color: var(--text-soft);
+  opacity: 1;
+}
+
+.passwordBox {
+  position: relative;
+}
+
+.passwordBox input {
+  padding-right: 76px;
+}
+
+/* Edge adds its own "show password" icon. We already have a button. */
+.passwordBox input::-ms-reveal {
+  display: none;
+}
+
+.showPassword {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--link);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.link {
+  display: inline-block;
+  padding: 10px 4px;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.submit {
+  height: 56px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--button);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.message {
+  margin: 0;
+  text-align: center;
+}
+
+/* Empty: takes no space, but stays on the page so screen readers notice when text appears. */
+.message:empty {
+  margin-top: -18px;
+}
+
+.hint {
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.star {
+  color: var(--error);
+}
+
+.error {
+  margin: 0;
+  color: var(--error);
+  font-size: 15px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 14px;
+}
+
+.row > * {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+
+/* For longer labels: on a phone the fields go under each other. */
+.wideRow > * {
+  flex-basis: 170px;
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.preview p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.preview small {
+  color: var(--text-soft);
+  font-size: inherit;
+}
+
+.letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--money);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--link);
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* A link that is really a button looks the same. */
+button.link {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+button.link:disabled {
+  color: var(--text-soft);
+  text-decoration: none;
+  cursor: default;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A box with something important above a form. */
+.notice {
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice .link {
+  padding-left: 0;
+}
+
+/* The line with "or" between the form and the Google button. */
+.or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0;
+  color: var(--text-soft);
+}
+
+.or::before,
+.or::after {
+  flex: 1;
+  height: 1px;
+  background: var(--input-border);
+  content: '';
+}
+
+/* The line at the bottom that goes from login to sign-up and back. */
+.otherPage {
+  margin: 12px 0 0;
+  color: var(--text-soft);
+  text-align: center;
+}

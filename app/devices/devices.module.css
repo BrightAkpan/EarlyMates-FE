@@ -1,0 +1,272 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.card,
+.mine {
+  padding: 26px 30px 28px;
+  border-radius: 32px;
+}
+
+.card {
+  background: var(--card);
+}
+
+/* The list has the dark colour, like the publisher side of the account type page. */
+.mine {
+  background: var(--bubble-publisher);
+  color: #ffffff;
+}
+
+.columns h2 {
+  scroll-margin-top: 40px;
+  margin: 0 0 16px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+/* "This device: Samsung Galaxy S24, Android 16" */
+.found {
+  margin: 0 0 18px;
+  padding: 14px 18px 6px;
+  border-radius: 18px;
+  background: var(--soft);
+  line-height: 1.4;
+}
+
+p.found {
+  padding-bottom: 14px;
+}
+
+.found p {
+  margin: 0;
+}
+
+.found button {
+  padding-left: 0;
+}
+
+/* The drawings: a phone, a tablet, a watch and a computer. */
+.picture {
+  display: block;
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+
+.body { fill: var(--link); }
+.strap { fill: var(--shape-strong); }
+.screen { fill: var(--soft); }
+.dot { fill: var(--money); }
+
+.required {
+  margin: -10px 0 -6px;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+/* Type: four big radio buttons. */
+.types {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.types legend,
+.hardware legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.type {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 6px 12px;
+  border: 1.5px solid var(--input-border);
+  border-radius: 20px;
+  background: var(--input);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.type input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.type:has(input:checked) {
+  border-color: var(--link);
+  background: var(--soft);
+  box-shadow: inset 0 0 0 2px var(--link);
+}
+
+.type:has(input:focus-visible) {
+  outline: 3px solid var(--money);
+  outline-offset: 3px;
+}
+
+.help {
+  display: block;
+  margin-top: 6px;
+}
+
+.hardware {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hardware legend {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.hardware legend small {
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.listTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.listTop span {
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  padding: 26px 24px;
+  border: 2px dashed rgb(255 255 255 / 0.45);
+  border-radius: 24px;
+  text-align: center;
+}
+
+.empty p {
+  margin: 14px 0 0;
+}
+
+.emptyPictures {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mine .emptyPictures .body {
+  fill: var(--shape-strong);
+}
+
+.mine .emptyPictures .strap {
+  fill: var(--shape-main);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.device {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  padding: 14px 16px 6px;
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.editing {
+  box-shadow: 0 0 0 4px var(--money);
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.about strong {
+  font-size: 18px;
+}
+
+.about small {
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  grid-column: 2;
+  gap: 14px;
+}
+
+.columns .danger {
+  color: var(--error);
+}
+
+.message {
+  margin: 14px 0 0;
+}
+
+.message:empty {
+  margin: 0;
+}
+
+.done {
+  display: grid;
+  place-items: center;
+  margin-top: 16px;
+  background: #ffffff;
+  color: #0b2545;
+  text-decoration: none;
+}
+
+@media (max-width: 859px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card,
+  .mine {
+    padding: 22px 20px 24px;
+    border-radius: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

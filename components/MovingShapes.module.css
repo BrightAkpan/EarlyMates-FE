@@ -1,0 +1,55 @@
+.shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shapes svg {
+  position: absolute;
+  animation: 20s ease-in-out infinite alternate;
+}
+
+.shapes .bigCircle { width: 420px; top: -150px; right: -120px; fill: var(--shape-main); animation-name: down-left; animation-duration: 22s; }
+.shapes .bigSquare { width: 300px; bottom: -110px; left: 44%; fill: var(--shape-soft); animation-name: up; }
+.shapes .quarter { width: 260px; top: -60px; left: -70px; fill: var(--shape-main); animation-name: down-right; animation-duration: 24s; }
+.shapes .ring { width: 170px; top: 7%; left: 47%; fill: none; stroke: var(--shape-strong); stroke-width: 22; animation-name: down-left; animation-duration: 16s; }
+.shapes .triangle { width: 130px; right: 5%; bottom: 9%; fill: var(--shape-strong); stroke: var(--shape-strong); stroke-width: 14; stroke-linejoin: round; animation-name: up; animation-duration: 15s; }
+.shapes .half { width: 220px; right: 21%; bottom: -60px; fill: var(--shape-soft); animation-name: down-right; animation-duration: 19s; }
+.shapes .pill { width: 210px; bottom: 6%; left: -50px; fill: var(--shape-main); animation: turn 48s linear infinite; }
+.shapes .moneyDot { width: 54px; top: 46%; left: 43%; fill: var(--money); animation-name: up; animation-duration: 13s; }
+.shapes .pinkSquare { width: 46px; top: 24%; right: 7%; fill: var(--pink); animation-name: down-left; animation-duration: 14s; }
+
+/* Phone: fewer and smaller shapes, all in the coloured top part. */
+@media (max-width: 859px) {
+  .shapes .quarter,
+  .shapes .half,
+  .shapes .pill,
+  .shapes .pinkSquare { display: none; }
+
+  .shapes .bigCircle { width: 240px; top: -90px; right: -70px; }
+  .shapes .bigSquare { width: 150px; top: 96px; bottom: auto; left: -40px; }
+  .shapes .ring { width: 96px; top: 18px; right: 104px; left: auto; }
+  .shapes .triangle { width: 60px; top: 150px; right: 24px; bottom: auto; }
+  .shapes .moneyDot { width: 26px; top: 84px; left: 47%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shapes svg { animation: none !important; }
+}
+
+@keyframes down-right {
+  to { transform: translate(110px, 70px) rotate(35deg); }
+}
+
+@keyframes down-left {
+  to { transform: translate(-90px, 110px) rotate(-60deg); }
+}
+
+@keyframes up {
+  to { transform: translate(70px, -130px) rotate(90deg); }
+}
+
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}

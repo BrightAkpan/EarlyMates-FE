@@ -1,0 +1,14 @@
+.forgot {
+  align-self: flex-start;
+  padding-left: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.problem {
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--soft);
+  font-weight: 500;
+}
