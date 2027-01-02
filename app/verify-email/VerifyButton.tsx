@@ -26,7 +26,7 @@ export function VerifyButton({ token }: { token: string }) {
     <div className={form.form}>
       {!done && <button type="button" className={form.submit} disabled={sending} onClick={verify}>Verify my email</button>}
       <p className={form.message} role="status">{message}</p>
-      {message && <Link href="/" className={form.link}>Go to EarlyMates</Link>}
+      {message && <Link href="/start" className={form.link}>Go to EarlyMates</Link>}
     </div>
   );
 }

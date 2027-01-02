@@ -121,7 +121,7 @@ export function DevicesScreen({ devices }: { devices: Device[] }) {
 
         <p className={styles.message} role="status">{message}</p>
 
-        {devices.length > 0 && <Link href="/" className={`${form.submit} ${styles.done}`}>I&apos;m done</Link>}
+        {devices.length > 0 && <Link href="/tester" className={`${form.submit} ${styles.done}`}>I&apos;m done</Link>}
       </section>
     </div>
   );

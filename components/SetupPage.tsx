@@ -9,11 +9,13 @@ type Props = {
   intro: string;
   /** The link at the top that goes to the home page, e.g. "Skip for now". */
   leave: string;
+  /** Where that link goes, if not to the home page. */
+  leaveTo?: string;
   children: ReactNode;
 };
 
 /** The frame of the steps after creating an account: account type and devices. The title has the id "question". */
-export function SetupPage({ title, intro, leave, children }: Props) {
+export function SetupPage({ title, intro, leave, leaveTo = '/', children }: Props) {
   return (
     <div className={styles.page}>
       <MovingShapes calm />
@@ -22,7 +24,7 @@ export function SetupPage({ title, intro, leave, children }: Props) {
         <header className={styles.top}>
           <div className={styles.logo}>EarlyMates</div>
           <div className={styles.topRight}>
-            <Link href="/" className={styles.skip}>{leave}</Link>
+            <Link href={leaveTo} className={styles.skip}>{leave}</Link>
             <ThemeButton />
           </div>
         </header>

@@ -1,0 +1,19 @@
+.switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1.5px var(--soft);
+}
+
+.switch a {
+  padding: 10px 16px;
+  border-radius: 22px;
+  color: #0b2545;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.switch a[aria-current] {
+  background: var(--money);
+}

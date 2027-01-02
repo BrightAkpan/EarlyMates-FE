@@ -5,7 +5,7 @@ import { readFromBackend } from '@/lib/backend';
 import type { Me } from '@/lib/me';
 import { AccountTypeForm } from './AccountTypeForm';
 
-export const metadata: Metadata = { title: 'Choose your account type - EarlyMates' };
+export const metadata: Metadata = { title: 'Choose your account type' };
 
 /** Right after creating an account: tester, publisher or both. People can skip it, and come back here to choose or change it. */
 export default async function AccountTypePage() {

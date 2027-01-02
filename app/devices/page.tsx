@@ -6,7 +6,7 @@ import type { Device } from '@/lib/devices';
 import { isTester, type Me } from '@/lib/me';
 import { DevicesScreen } from './DevicesScreen';
 
-export const metadata: Metadata = { title: 'Your devices - EarlyMates' };
+export const metadata: Metadata = { title: 'Your devices' };
 
 /** After choosing Tester or Both: the devices people can test with. They can skip it, and come back here later. */
 export default async function DevicesPage() {
@@ -21,7 +21,8 @@ export default async function DevicesPage() {
     <SetupPage
       title="What can you test with?"
       intro="Add your phones, tablets, watches and computers. Publishers see which device you used for a test."
-      leave={devices.length > 0 ? 'Go to home' : 'Skip for now'}
+      leave={devices.length > 0 ? 'Dashboard' : 'Skip for now'}
+      leaveTo="/tester"
     >
       <DevicesScreen devices={devices} />
     </SetupPage>

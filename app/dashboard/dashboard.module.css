@@ -1,0 +1,296 @@
+.empty {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  max-width: 1080px;
+  padding: 44px 48px;
+}
+
+.text h2 {
+  max-width: 430px;
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.text p {
+  max-width: 430px;
+  margin: 14px 0 0;
+  color: var(--text-soft);
+  font-size: 17px;
+}
+
+.text ol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 26px 0 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.text li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  counter-increment: step;
+}
+
+.text li::before {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--link);
+  font-weight: 700;
+  content: counter(step);
+}
+
+.new {
+  display: inline-grid;
+  place-items: center;
+  height: 56px;
+  margin-top: 28px;
+  padding: 0 34px;
+  border-radius: 28px;
+  background: var(--button);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* The campaigns. */
+.mine {
+  padding: 30px 34px 34px;
+}
+
+.mineTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+
+.mineTop h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.mineTop .new {
+  height: 50px;
+  margin: 0;
+  padding: 0 26px;
+  font-size: 16px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.campaign {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 24px;
+  background: var(--soft);
+}
+
+.letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: var(--pink);
+  color: #0b2545;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.about {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.about strong {
+  display: block;
+  font-size: 18px;
+}
+
+.about span {
+  color: var(--text-soft);
+}
+
+.status {
+  flex: none;
+  padding: 5px 14px;
+  border-radius: 16px;
+  background: var(--card);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.published {
+  background: var(--bubble-publisher);
+  color: #ffffff;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 14px;
+}
+
+.actions .danger {
+  color: var(--error);
+}
+
+.message {
+  margin: 14px 0 0;
+}
+
+.message:empty {
+  margin: 0;
+}
+
+/* The same chat as on the login page. */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 34px 28px;
+  border-radius: 32px;
+  background: var(--soft);
+  font-size: 17px;
+}
+
+.chat p {
+  margin: 0;
+  padding: 11px 20px;
+}
+
+.chat .question {
+  align-self: flex-start;
+  margin-bottom: 14px;
+  border-radius: 24px 24px 24px 6px;
+  background: var(--bubble-publisher);
+  color: #ffffff;
+}
+
+.chat .answer {
+  align-self: flex-end;
+  border-radius: 24px 24px 6px 24px;
+  background: var(--card);
+}
+
+.chat .imIn {
+  align-self: flex-end;
+  padding: 14px 24px;
+  border-radius: 24px 6px 24px 24px;
+  background: var(--money);
+  color: #0b2545;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 1099px) {
+  .empty {
+    gap: 32px;
+    padding: 32px;
+  }
+}
+
+/* Phone: one dark card, with the chat first. */
+@media (max-width: 859px) {
+  .empty {
+    display: flex;
+    flex: none;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 28px;
+    padding: 26px 22px 30px;
+    border-radius: 32px;
+    background: var(--bubble-publisher);
+    color: #ffffff;
+  }
+
+  .text h2 {
+    font-size: 30px;
+  }
+
+  .empty .new {
+    display: grid;
+    background: #ffffff;
+    color: #0b2545;
+  }
+
+  .mine {
+    padding: 24px 16px 16px;
+    border-radius: 32px;
+    background: var(--card);
+  }
+
+  .mineTop {
+    padding: 0 6px;
+  }
+
+  .campaign {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 16px 16px 8px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .text p {
+    color: inherit;
+  }
+
+  .chat {
+    padding: 0;
+    background: transparent;
+    color: #0b2545;
+    font-size: 16px;
+  }
+
+  .chat .question {
+    margin-bottom: 4px;
+    background: #ffffff;
+    color: #0b2545;
+  }
+
+  .chat .answer {
+    background: #cbe7ff;
+  }
+
+  .chat .imIn {
+    font-size: 20px;
+  }
+}

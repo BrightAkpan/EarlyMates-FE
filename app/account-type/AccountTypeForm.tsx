@@ -32,7 +32,7 @@ export function AccountTypeForm({ current }: { current: AccountType | null }) {
       setError(problem);
       setSaving(false);
     } else {
-      window.location.assign(chosen === 'Publisher' ? '/' : '/devices'); // testers add their devices next
+      window.location.assign(chosen === 'Publisher' ? '/dashboard' : '/devices'); // testers add their devices next
     }
   }
 

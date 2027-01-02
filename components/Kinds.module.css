@@ -1,0 +1,23 @@
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kinds a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.kinds a[aria-current] {
+  background: var(--bubble-publisher);
+  color: #ffffff;
+  font-weight: 600;
+}

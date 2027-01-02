@@ -7,6 +7,7 @@
   --shape-soft: #cbe7ff;
   --shape-strong: #5fa8f0;
   --on-background: #0b2545; /* text directly on the background */
+  --menu: #0b2545; /* the publisher's menu, always with light text */
 
   --text: #0b2545;
   --text-soft: #48607f;
@@ -32,6 +33,7 @@
   --shape-soft: #0a1843;
   --shape-strong: #5c86e0;
   --on-background: #ffffff;
+  --menu: #0a1843;
 
   --text: #0e1f4d;
   --text-soft: #4c5a84;
@@ -60,7 +62,8 @@ body {
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
 }
 

@@ -1,0 +1,875 @@
+/* The top of the page: title, and the button to stop for now. */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.top h1 {
+  margin: 0;
+  color: var(--on-background);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.close:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* The four steps. The finished ones are buttons to go back. */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 4px 0 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--on-background);
+  font-weight: 500;
+}
+
+.steps button:enabled {
+  cursor: pointer;
+}
+
+.steps button:enabled:hover {
+  text-decoration: underline;
+}
+
+.steps li[aria-current] button {
+  font-weight: 700;
+}
+
+.steps button span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.steps li[aria-current] span,
+.steps .finished span {
+  background: var(--on-background);
+  color: var(--background);
+}
+
+.steps svg,
+.check svg,
+.view svg,
+.rows svg,
+.add svg,
+.ideas svg,
+.countries svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stepName {
+  display: none;
+}
+
+.panel {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 34px 36px;
+  border-radius: 32px;
+  background: var(--card);
+}
+
+.form {
+  flex: 1.7;
+  min-width: 0;
+}
+
+.form h2,
+.verify h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.form h2:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.form h3 {
+  margin: 8px 0 -6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.optional {
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.intro {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.form h2 + .intro {
+  margin-top: -12px;
+}
+
+.note {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--soft);
+  font-size: 15px;
+}
+
+.below {
+  display: block;
+  margin-top: 6px;
+}
+
+.short {
+  max-width: 300px;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.buttons button[type='submit'] {
+  margin-left: auto;
+  padding: 0 34px;
+}
+
+.buttons .second {
+  min-height: 56px;
+  margin-left: auto;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--soft);
+  color: var(--link);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.buttons .second:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.buttons .second + button[type='submit'] {
+  margin-left: 0;
+}
+
+/* The summary: what the publisher filled in, in four parts. */
+.part {
+  padding-bottom: 18px;
+  border-bottom: 1.5px solid var(--soft);
+}
+
+.part > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.part h3 {
+  margin: 0;
+}
+
+.part dl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.part dl > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.part dt {
+  color: var(--text-soft);
+}
+
+.part dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.part a {
+  color: var(--link);
+}
+
+.part ol,
+.part ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.part ol {
+  padding-left: 20px;
+}
+
+.part ul {
+  list-style: none;
+}
+
+/* A published campaign: only to read. */
+.published {
+  align-self: flex-start;
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: var(--bubble-publisher);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.topOfPanel {
+  margin-top: 20px;
+}
+
+/* A field with a sign before the text, like $. */
+.before {
+  position: relative;
+}
+
+.before > span {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  line-height: 54px;
+}
+
+.before input[id] { /* stronger than the padding of every field */
+  padding-left: 34px;
+}
+
+/* The kind of test: two big radio buttons. */
+.types {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 22px;
+}
+
+.type {
+  position: relative;
+  padding: 24px 26px 26px;
+  border-radius: 28px;
+  cursor: pointer;
+}
+
+.oneTime {
+  background: var(--input);
+  box-shadow: inset 0 0 0 1.5px var(--input-border);
+}
+
+.multiDay {
+  background: var(--bubble-publisher);
+  color: #ffffff;
+}
+
+.type:has(input:checked) {
+  box-shadow: 0 0 0 6px var(--money);
+}
+
+.type:has(input:focus-visible) {
+  outline: 3px solid var(--text);
+  outline-offset: 9px;
+}
+
+.type input,
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.typeName {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.check svg {
+  visibility: hidden;
+}
+
+.type input:checked + .typeName .check {
+  border-color: var(--money);
+  background: var(--money);
+  color: #0b2545;
+}
+
+.type input:checked + .typeName svg {
+  visibility: visible;
+}
+
+.typeAbout,
+.typeAbout > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.typeAbout {
+  gap: 14px;
+  margin-top: 14px;
+  line-height: 1.4;
+}
+
+.typeAbout > span:first-child {
+  font-size: 17px;
+}
+
+/* Round buttons to choose from. */
+.choices {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.choices > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choices > p {
+  margin-top: 8px;
+}
+
+.choices label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 23px;
+  background: var(--soft);
+  font-weight: 500;
+}
+
+.choices label:has(input:checked) {
+  background: var(--bubble-publisher);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.choices label:has(input:focus-visible) {
+  outline: 3px solid var(--money);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.checkbox input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--link);
+}
+
+.checkbox small {
+  display: block;
+}
+
+/* Steps, tasks and questions. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rows li > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.rows li > button:hover,
+.countries button:hover {
+  background: var(--soft);
+}
+
+.rows svg {
+  stroke-width: 2.2;
+}
+
+.rowField {
+  flex: 1;
+  min-width: 0;
+}
+
+.day {
+  flex: none;
+  width: 66px;
+}
+
+.day input {
+  padding: 0 8px;
+  text-align: center;
+}
+
+.day p {
+  width: max-content;
+  max-width: 220px;
+}
+
+.dayLabel {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 54px;
+}
+
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--link);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: -8px;
+  padding: 0 16px 0 7px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--link);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add:hover {
+  text-decoration: underline;
+}
+
+.add svg {
+  stroke-width: 2.4;
+}
+
+.ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ideas p {
+  width: 100%;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.ideas button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px 8px 12px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ideas button:hover {
+  text-decoration: underline;
+}
+
+.ideas svg {
+  flex: none;
+  width: 18px;
+  color: var(--link);
+}
+
+.countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.countries li {
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  border-radius: 20px;
+  background: var(--soft);
+  font-size: 15px;
+}
+
+.countries button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.countries svg {
+  width: 16px;
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding: 18px 22px;
+  border-radius: 24px 24px 24px 6px;
+  background: var(--money);
+  color: #0b2545;
+}
+
+.total strong,
+.total span {
+  display: block;
+}
+
+.total strong {
+  font-weight: 600;
+}
+
+.total span {
+  font-size: 15px;
+}
+
+.total .amount,
+.total output {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+/* What testers see. */
+.view {
+  position: sticky;
+  top: 24px;
+  flex: 1;
+  min-width: 290px;
+  padding: 26px 24px;
+  border-radius: 28px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.view h2 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.viewCard {
+  padding: 22px;
+  border-radius: 26px;
+  background: var(--card);
+}
+
+.viewTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  line-height: 1.3;
+}
+
+.viewTop strong {
+  display: block;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.viewTop div span {
+  color: var(--text-soft);
+}
+
+.letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: var(--pink);
+  color: #0b2545;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.view p {
+  margin: 16px 0;
+}
+
+.view ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 0;
+  font-size: 15px;
+  list-style: none;
+}
+
+.view li {
+  display: flex;
+  gap: 10px;
+}
+
+.view li svg {
+  flex: none;
+  height: 23px;
+  color: var(--link);
+}
+
+.pay {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--money);
+  color: #0b2545;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.pay span {
+  margin-left: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.join {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  margin-top: 16px;
+  border-radius: 24px;
+  background: var(--button);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Instead of the form, for people who haven't verified their email. */
+.verify {
+  max-width: 640px;
+  padding: 34px 36px 24px;
+  border-radius: 32px;
+  background: var(--card);
+}
+
+@media (max-width: 1099px) {
+  .view {
+    display: none;
+  }
+}
+
+/* Phone: bars instead of the names of the steps. */
+@media (max-width: 859px) {
+  .top h1 {
+    font-size: 28px;
+  }
+
+  .close {
+    min-height: 44px;
+    padding: 0 18px;
+  }
+
+  .steps {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 14px 0 0;
+  }
+
+  .steps li {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--card);
+  }
+
+  .steps li[aria-current],
+  .steps .finished {
+    background: var(--on-background);
+  }
+
+  .steps button {
+    display: none;
+  }
+
+  .stepName {
+    display: block;
+    margin: 8px 0 14px 4px;
+    color: var(--on-background);
+    font-weight: 600;
+  }
+
+  .panel,
+  .verify {
+    padding: 24px 20px;
+  }
+
+  .form h2,
+  .verify h2 {
+    font-size: 26px;
+  }
+
+  .rows li {
+    gap: 6px;
+  }
+
+  .part dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .buttons:has(.second) {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+
+  .buttons button[type='submit'] {
+    flex: 1;
+    height: auto;
+    min-height: 56px;
+    padding: 8px 20px;
+  }
+
+  .buttons .second,
+  .buttons .second + button[type='submit'] {
+    flex: none;
+    margin: 0;
+  }
+}

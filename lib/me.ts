@@ -12,5 +12,9 @@ export type Me = {
   accountType: AccountType | null;
 };
 
-/** People with "Both" are testers too. */
+/** People with "Both" are testers and publishers. */
 export const isTester = (me: Me) => me.accountType === 'Tester' || me.accountType === 'Both';
+export const isPublisher = (me: Me) => me.accountType === 'Publisher' || me.accountType === 'Both';
+
+/** People with "Both" start as a tester, and can switch there. */
+export const dashboardOf = (me: Me) => (me.accountType === 'Publisher' ? '/dashboard' : '/tester');

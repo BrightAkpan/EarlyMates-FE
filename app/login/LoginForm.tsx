@@ -19,7 +19,7 @@ export function LoginForm() {
 
     const problem = await send('/api/log-in', { email: fields.get('email'), password: fields.get('password') });
     if (!problem) {
-      window.location.assign('/');
+      window.location.assign('/start');
       return;
     }
 

@@ -1,0 +1,65 @@
+.tabs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.list {
+  display: flex;
+  gap: 4px;
+}
+
+.list button {
+  min-height: 54px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: color-mix(in srgb, var(--card) 45%, var(--background));
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.list button[aria-selected='true'] {
+  background: var(--card);
+  font-weight: 700;
+}
+
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-radius: 0 32px 32px 32px;
+  background: var(--card);
+}
+
+@media (max-width: 859px) {
+  .list {
+    margin-bottom: 14px;
+    padding: 4px;
+    border-radius: 28px;
+    background: var(--card);
+  }
+
+  .list button {
+    flex: 1;
+    min-height: 46px;
+    padding: 0 12px;
+    border-radius: 23px;
+    background: transparent;
+    font-size: 16px;
+  }
+
+  .list button[aria-selected='true'] {
+    background: var(--bubble-publisher);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  /* On a phone the content decides how it looks. */
+  .panel {
+    border-radius: 0;
+    background: transparent;
+  }
+}

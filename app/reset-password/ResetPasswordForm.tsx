@@ -18,7 +18,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
 
     const problem = await send('/api/reset-password', { token, password });
     if (!problem) {
-      window.location.assign('/'); // the backend also logs them in
+      window.location.assign('/start'); // the backend also logs them in
       return;
     }
 

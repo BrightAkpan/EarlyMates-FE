@@ -187,6 +187,10 @@ export function SignUpScreen({ countries, google }: { countries: Country[]; goog
           {showError('adultConfirmed')}
         </div>
 
+        <p className={form.agree}>
+          By creating an account, you agree to our <Link href="/terms" target="_blank">terms of use</Link>.
+          Our <Link href="/privacy" target="_blank">privacy policy</Link> explains how we use your data.
+        </p>
         <button type="submit" className={form.submit} disabled={sending}>Create account</button>
         <p className={form.message} role="status">{message}</p>
       </form>
